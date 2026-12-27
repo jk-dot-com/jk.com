@@ -59,6 +59,10 @@ describe('/blog/archive/... (Community Server era) redirects', () => {
     expect(response.status).toBe(NOT_FOUND);
   });
 
+  it('does not turn an unknown .aspx page into a post slug', () => {
+    expect(blogDestination('articles/1632.aspx')).toBeNull();
+  });
+
   it('does not treat inherited object keys as archived posts', () => {
     expect(blogDestination('archive/constructor')).toBeNull();
   });

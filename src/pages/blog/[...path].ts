@@ -45,6 +45,9 @@ export const blogDestination = (path: string | undefined): string | null => {
     return LEGACY_LISTING.test(joined) ? `${BLOG}/posts` : null;
   }
 
+  // Any other .aspx path is a Community Server page that was not recovered, never a post slug.
+  if (/\.aspx$/i.test(path ?? '')) return null;
+
   // WordPress permalinks end in the post slug, with or without /YYYY/MM/DD/ in front.
   return `${BLOG}/posts/${encodeURIComponent(segments[segments.length - 1])}`;
 };
