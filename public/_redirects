@@ -1,0 +1,4 @@
+# Short paths Google still holds from earlier versions of the site.
+/home / 301
+/about /#about 301
+/contact /#contact 301
