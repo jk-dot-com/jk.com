@@ -6,6 +6,8 @@ Disallow: /_emdash/
 
 # API endpoints and generated images carry no indexable content
 Disallow: /api/
+# Social preview images: link-preview bots and Google must be able to fetch them
+Allow: /api/og
 Disallow: /og-image.png
 
 Sitemap: https://jaysonknight.com/sitemap-index.xml
