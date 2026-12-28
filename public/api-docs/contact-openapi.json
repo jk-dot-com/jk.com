@@ -30,7 +30,9 @@
         "responses": {
           "200": { "description": "Inquiry accepted" },
           "400": { "description": "Invalid JSON" },
-          "422": { "description": "Validation failed" }
+          "422": { "description": "Validation failed" },
+          "429": { "description": "Too many requests" },
+          "502": { "description": "Message could not be sent" }
         }
       }
     }
