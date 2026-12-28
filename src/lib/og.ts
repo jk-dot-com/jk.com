@@ -1,10 +1,11 @@
-import satori from 'satori';
+// Pinned to 0.26: later versions load HarfBuzz by compiling WASM at runtime, which Workers refuse.
+import satori, { init as initSatori } from 'satori/standalone';
+import yogaWasm from 'satori/yoga.wasm?module';
 import { Resvg, initWasm } from '@resvg/resvg-wasm';
+import resvgWasm from '@resvg/resvg-wasm/index_bg.wasm?module';
 
-// Serve the WASM binary and fonts from the same Cloudflare ASSETS origin rather
-// than bundling WASM into the Worker script.  Bundling via the ?module Vite hint
-// fails silently under Rolldown (Astro 7 / Vite 8), causing initWasm() to throw
-// and the endpoint to return text/plain instead of image/png.
+// Workers refuse to compile WASM from bytes at runtime, so the module has to be
+// imported for the build to compile it. Fonts come from the ASSETS origin.
 const DEFAULT_SITE_ORIGIN = import.meta.env.SITE ?? 'https://jaysonknight.com';
 
 const OG_WIDTH = 1200;
@@ -32,7 +33,7 @@ export interface GenerateOgImageOptions {
   fetchAsset?: (url: string) => Promise<Response>;
 }
 
-const wasmInitializationByOrigin = new Map<string, Promise<void>>();
+let wasmInitialization: Promise<void> | undefined;
 const fontDataByOrigin = new Map<string, Promise<{ regular: ArrayBuffer; bold: ArrayBuffer }>>();
 
 const normalizePath = (path: string): string => {
@@ -96,30 +97,14 @@ const fetchFontData = async (
   return pendingFontData;
 };
 
-const ensureResvgInitialized = async (
-  siteOrigin: string,
-  fetcher: (url: string) => Promise<Response>
-): Promise<void> => {
-  const existingWasmInitialization = wasmInitializationByOrigin.get(siteOrigin);
-  if (existingWasmInitialization) {
-    await existingWasmInitialization;
-    return;
-  }
-
-  const resvgWasmUrl = `${siteOrigin}/wasm/resvg.wasm`;
-  const pendingWasmInitialization = (async () => {
-    const wasmBuffer = await fetchBinary(resvgWasmUrl, 'resvg WASM', fetcher);
-    await initWasm(wasmBuffer);
-  })();
-
-  wasmInitializationByOrigin.set(siteOrigin, pendingWasmInitialization);
-  pendingWasmInitialization.catch(() => {
-    if (wasmInitializationByOrigin.get(siteOrigin) === pendingWasmInitialization) {
-      wasmInitializationByOrigin.delete(siteOrigin);
-    }
+const ensureWasmInitialized = (): Promise<void> => {
+  wasmInitialization ??= Promise.all([initWasm(resvgWasm), initSatori(yogaWasm)]).then(
+    () => undefined
+  ).catch((error) => {
+    wasmInitialization = undefined;
+    throw error;
   });
-
-  await pendingWasmInitialization;
+  return wasmInitialization;
 };
 
 const createOgTree = ({
@@ -287,7 +272,7 @@ export const generateOgImage = async ({
   const siteOrigin = resolveSiteOrigin(assetOrigin);
   const fetcher = fetchAsset ?? fetch;
 
-  await ensureResvgInitialized(siteOrigin, fetcher);
+  await ensureWasmInitialized();
   const fonts = await fetchFontData(siteOrigin, fetcher);
   const tree = createOgTree({ title, description, path: normalizePath(path) });
 

@@ -12,16 +12,6 @@ try {
     'public/fonts/space-grotesk-700.woff'
   );
 
-  // Ship the resvg WASM as a static asset so it is served by Cloudflare's ASSETS
-  // binding rather than bundled into the Worker script. This sidesteps a Rolldown
-  // (Vite 8 / Astro 7) limitation where the ?module WASM import hint does not
-  // produce a valid WebAssembly.Module in the Cloudflare Workers runtime.
-  mkdirSync('public/wasm', { recursive: true });
-  copyFileSync(
-    'node_modules/@resvg/resvg-wasm/index_bg.wasm',
-    'public/wasm/resvg.wasm'
-  );
-
   // Rasterize the favicon to a 180x180 apple-touch-icon.png — BaseLayout links to
   // this path, and without it the icon 404s for iOS/Safari and search result rich
   // snippets that fall back to it.
