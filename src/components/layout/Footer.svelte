@@ -46,7 +46,7 @@
           Azure · Cloudflare · .NET · Privacy
         </p>
         <p class="text-sm" style="color: var(--color-text-ghost);">
-          Silicon Valley
+          Charlotte, NC and Indianapolis, IN
         </p>
         <a
           href="tel:+16283772567"
@@ -127,7 +127,7 @@
         <span style="color: var(--color-cyan-dim);">
           Powered by Cloudflare Workers
           <span style="color: var(--color-border);">·</span>
-          Silicon Valley
+          Charlotte, NC and Indianapolis, IN
         </span>
       </div>
     </div>
