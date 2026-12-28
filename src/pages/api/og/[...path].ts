@@ -21,8 +21,8 @@ const getPagePath = (pathParam: string | undefined): string => {
 export const GET: APIRoute = async ({ params, request }) => {
   try {
     const url = new URL(request.url);
-    const title = url.searchParams.get('title')?.trim() || DEFAULT_OG_TITLE;
-    const description = url.searchParams.get('description')?.trim() || DEFAULT_OG_DESCRIPTION;
+    const title = url.searchParams.get('title')?.trim().slice(0, 120) || DEFAULT_OG_TITLE;
+    const description = url.searchParams.get('description')?.trim().slice(0, 400) || DEFAULT_OG_DESCRIPTION;
     const pagePath = getPagePath(params.path);
     const fetchAsset =
       typeof env?.ASSETS?.fetch === 'function'

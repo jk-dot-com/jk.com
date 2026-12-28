@@ -28,6 +28,11 @@ export default defineConfig({
   resolve: {
     alias: {
       'cloudflare:workers': cloudflareWorkersStubPath,
+      // Tests mock resvg and satori, so neither module is compiled.
+      'satori/yoga.wasm?module': fileURLToPath(new URL('./src/test/wasm.stub.ts', import.meta.url)),
+      '@resvg/resvg-wasm/index_bg.wasm?module': fileURLToPath(
+        new URL('./src/test/wasm.stub.ts', import.meta.url)
+      ),
     },
   },
 });
