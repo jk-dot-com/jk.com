@@ -3,6 +3,7 @@
 // Phosphor: homepage TVIntro overlay, global grid background, subtle scan-line overlay
 // Injects: fonts (Astro Fonts API), CSP, Cloudflare Analytics, Svelte hydration
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import TVIntro from '../components/TVIntro.svelte';
 import Header from '../components/layout/Header.svelte';
 import Footer from '../components/layout/Footer.svelte';
@@ -80,8 +81,9 @@ const shouldRenderTvIntro = Astro.url.pathname === '/';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Fonts — injected by Astro Fonts API (Space Grotesk, JetBrains Mono) -->
-    <!-- The <Font> component injects optimized @font-face declarations automatically -->
+    <!-- Fonts — self-hosted by the Astro Fonts API -->
+    <Font cssVariable="--font-space-grotesk" preload />
+    <Font cssVariable="--font-jetbrains-mono" />
 
     <!-- Theme color for browser chrome -->
     <meta name="theme-color" content="#05050a" />
@@ -96,10 +98,6 @@ const shouldRenderTvIntro = Astro.url.pathname === '/';
       })();
     </script>
 
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://assets.calendly.com" />
-
     <!-- Sitemap -->
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -113,8 +111,6 @@ const shouldRenderTvIntro = Astro.url.pathname === '/';
     <link rel="me" href="https://github.com/jaypatrick" />
     <link rel="me" href="https://github.com/bloqrai" />
     <link rel="me" href="https://www.linkedin.com/in/jaysonknight" />
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 
     <!-- JSON-LD structured data -->
     <script type="application/ld+json" set:html={JSON.stringify({

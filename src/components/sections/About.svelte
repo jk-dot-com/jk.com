@@ -92,7 +92,6 @@
               role="button"
               tabindex="0"
               aria-expanded={isExpanded}
-              aria-label={label}
               onclick={() => toggleExpertise(i)}
               onkeydown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {

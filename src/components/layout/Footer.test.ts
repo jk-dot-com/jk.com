@@ -35,9 +35,9 @@ describe('Footer component', () => {
   });
 
   it('includes footer navigation links', () => {
-    expect(footerSource).toContain("href: '#about'");
-    expect(footerSource).toContain("href: '#services'");
-    expect(footerSource).toContain("href: '#contact'");
+    expect(footerSource).toContain("href: '/#about'");
+    expect(footerSource).toContain("href: '/#services'");
+    expect(footerSource).toContain("href: '/#contact'");
     expect(footerSource).toContain("href: '/blog'");
     expect(footerSource).toContain("href: '/privacy'");
   });

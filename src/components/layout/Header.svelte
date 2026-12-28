@@ -152,7 +152,6 @@
         onclick={openCalendlyPopup}
         class="btn btn-red"
         style="padding: 0.4rem 1rem; font-size: 0.8rem;"
-        aria-label="Book a meeting via Calendly"
       >
         Book Me
       </a>
@@ -195,6 +194,7 @@
     border-bottom: 1px solid var(--color-border);
   "
   aria-hidden={!isMenuOpen}
+  inert={!isMenuOpen}
 >
   <nav class="section-container py-6 flex flex-col gap-4" aria-label="Mobile navigation">
     {#each navLinks as { href, label }}
@@ -215,7 +215,6 @@
         openCalendlyPopup(e);
       }}
       class="btn btn-red mt-2 justify-center"
-      aria-label="Book a meeting via Calendly"
     >
       Book Me
     </a>

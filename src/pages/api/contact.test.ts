@@ -74,7 +74,7 @@ describe('POST /api/contact', () => {
       message: "Message received — I'll be in touch soon.",
     });
     expect(writeDataPoint).toHaveBeenCalledWith({
-      blobs: ['jayson@example.com', 'JK', 'contact_form'],
+      blobs: ['contact_form'],
       doubles: [1],
       indexes: ['contact_submission'],
     });

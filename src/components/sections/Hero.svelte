@@ -260,7 +260,6 @@
         href="https://calendly.com/jaysonknight"
         onclick={openCalendlyPopup}
         class="btn btn-red iridescent"
-        aria-label="Book a meeting via Calendly"
       >
         Book Me
       </a>
@@ -272,7 +271,7 @@
 
     <!-- Scroll indicator -->
     <div
-      class="absolute bottom-8 left-1/2 -translate-x-1/2"
+      class="hidden [@media(min-width:768px)_and_(min-height:960px)]:block absolute bottom-8 left-1/2 -translate-x-1/2"
       style="opacity: {mounted ? 0.5 : 0}; transition: opacity 1s ease 1.2s;"
       aria-hidden="true"
     >

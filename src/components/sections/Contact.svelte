@@ -3,7 +3,7 @@
   // Phosphor: terminal-style typography, monospace labels, iridescent contact panels
 
   import { onDestroy } from 'svelte';
-  import { openCalendlyPopup } from '$lib/calendly.ts';
+  import { openCalendlyPopup, loadCalendly, getCalendly } from '$lib/calendly.ts';
   import { contactSchema, type ContactFormData } from '../../lib/schemas';
   import BootLabel from '../ui/BootLabel.svelte';
 
@@ -102,24 +102,6 @@
     }
   }
 
-  $effect(() => {
-    const calendly = (window as Window & { Calendly?: unknown }).Calendly;
-    isCalendlyReady = Boolean(calendly);
-
-    if (isCalendlyReady) {
-      return;
-    }
-
-    const interval = window.setInterval(() => {
-      isCalendlyReady = Boolean((window as Window & { Calendly?: unknown }).Calendly);
-      if (isCalendlyReady) {
-        window.clearInterval(interval);
-      }
-    }, 400);
-
-    return () => window.clearInterval(interval);
-  });
-
   function scheduleReveal() {
     if (revealTimeout !== undefined) clearTimeout(revealTimeout);
     modalRevealed = false;
@@ -135,6 +117,10 @@
       closeTimeout = undefined;
     }
     calendlyModalOpen = true;
+    loadCalendly().then(
+      () => { isCalendlyReady = true; },
+      () => { window.location.href = 'https://calendly.com/jaysonknight'; }
+    );
     scheduleReveal();
   }
 
@@ -155,12 +141,7 @@
   $effect(() => {
     if (!calendlyModalOpen || !isCalendlyReady || !calendlyInlineContainer) return;
 
-    const calendly = (window as Window & {
-      Calendly?: {
-        initInlineWidget?: (options: { url: string; parentElement: HTMLDivElement }) => void;
-      };
-    }).Calendly;
-
+    const calendly = getCalendly();
     if (!calendly?.initInlineWidget) {
       return;
     }
@@ -474,21 +455,18 @@
       </div>
     </div>
 
-    {#if isCalendlyReady}
-      <div class="mt-10 text-center animate-on-scroll">
-        <p class="text-sm mb-4" style="color: var(--color-text-dim); font-family: var(--font-mono);">
-          // Prefer to talk in real time?
-        </p>
-        <button
-          class="btn btn-red iridescent"
-          bind:this={scheduleBtn}
-          onclick={openCalendlyModal}
-          aria-label="Open booking calendar"
-        >
-          [ SCHEDULE_SESSION ]
-        </button>
-      </div>
-    {/if}
+    <div class="mt-10 text-center animate-on-scroll">
+      <p class="text-sm mb-4" style="color: var(--color-text-dim); font-family: var(--font-mono);">
+        // Prefer to talk in real time?
+      </p>
+      <button
+        class="btn btn-red iridescent"
+        bind:this={scheduleBtn}
+        onclick={openCalendlyModal}
+      >
+        [ SCHEDULE_SESSION ]
+      </button>
+    </div>
 
     <!-- Phosphor — Calendly modal overlay with CRT power-on effect -->
     {#if calendlyModalOpen}
