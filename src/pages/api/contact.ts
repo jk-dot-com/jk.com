@@ -1,5 +1,6 @@
 // Contact form API endpoint — powered by Hono + Zod 4
 // Runs on Cloudflare Workers (workerd runtime)
+import { env } from 'cloudflare:workers';
 import { Hono } from 'hono';
 import type { APIRoute } from 'astro';
 import { contactSchema } from '../../lib/schemas';
@@ -67,10 +68,10 @@ app.post('/', async (c) => {
 app.all('/', (c) => c.json({ success: false, error: 'Method not allowed' }, 405));
 
 // Astro APIRoute — delegate to Hono
-export const POST: APIRoute = async ({ request, locals }) => {
-  return app.fetch(request, (locals as App.Locals).runtime?.env);
+export const POST: APIRoute = async ({ request }) => {
+  return app.fetch(request, env);
 };
 
-export const ALL: APIRoute = async ({ request, locals }) => {
-  return app.fetch(request, (locals as App.Locals).runtime?.env);
+export const ALL: APIRoute = async ({ request }) => {
+  return app.fetch(request, env);
 };

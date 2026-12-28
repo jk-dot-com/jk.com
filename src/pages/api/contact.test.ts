@@ -1,15 +1,11 @@
+import { env } from 'cloudflare:workers';
 import { describe, expect, it, vi } from 'vitest';
 import { ALL, POST } from './contact';
 
-const getContext = (request: Request, env?: Partial<CloudflareBindings>) =>
-  ({
-    request,
-    locals: {
-      runtime: {
-        env: env ?? {},
-      },
-    },
-  }) as Parameters<typeof POST>[0];
+const getContext = (request: Request, bindings?: Partial<CloudflareBindings>) => {
+  Object.assign(env, { ANALYTICS: undefined }, bindings);
+  return { request } as Parameters<typeof POST>[0];
+};
 
 describe('POST /api/contact', () => {
   it('returns 400 for invalid JSON body', async () => {
