@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { generateOgImage } from '../../../lib/og';
 import { generateFallbackOgPng } from '../../../lib/og-fallback';
-import { DEFAULT_OG_DESCRIPTION, DEFAULT_OG_TITLE } from '../../../lib/og-defaults';
+import { OG_PAGES } from '../../../lib/og-defaults';
 
 const STATIC_OG_FALLBACK_PATH = '/og-fallback.png';
 const OG_IMAGE_CACHE_CONTROL =
@@ -10,20 +10,13 @@ const OG_IMAGE_CACHE_CONTROL =
 const OG_GENERATED_FALLBACK_CACHE_CONTROL =
   'public, max-age=60, s-maxage=300, stale-while-revalidate=600';
 
-const getPagePath = (pathParam: string | undefined): string => {
-  if (!pathParam) {
-    return '/';
-  }
-
-  return `/${pathParam}`;
-};
-
 export const GET: APIRoute = async ({ params, request }) => {
   try {
     const url = new URL(request.url);
-    const title = url.searchParams.get('title')?.trim().slice(0, 120) || DEFAULT_OG_TITLE;
-    const description = url.searchParams.get('description')?.trim().slice(0, 400) || DEFAULT_OG_DESCRIPTION;
-    const pagePath = getPagePath(params.path);
+    // Unknown paths get the home card, so no request text is ever drawn.
+    const requested = `/${params.path ?? ''}`.replace(/(.)\/$/, '$1');
+    const pagePath = OG_PAGES.has(requested) ? requested : '/';
+    const { title, description } = OG_PAGES.get(pagePath)!;
     const fetchAsset =
       typeof env?.ASSETS?.fetch === 'function'
         ? (assetUrl: string) => env.ASSETS.fetch(new Request(assetUrl))
