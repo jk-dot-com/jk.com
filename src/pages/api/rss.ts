@@ -38,7 +38,7 @@ const decodeXmlEntities = (value: string): string =>
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'")
     .replace(/&amp;/g, '&');
 
 /** Strips HTML tags, decodes entities, and normalises whitespace — without truncation. */
