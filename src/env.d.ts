@@ -12,6 +12,9 @@ interface CloudflareBindings {
   CACHE: KVNamespace;
   // Analytics Engine — custom events
   ANALYTICS: AnalyticsEngineDataset;
+  // Email Service and contact form rate limit
+  EMAIL: SendEmail;
+  CONTACT_LIMIT: RateLimit;
   // Static assets
   ASSETS: Fetcher;
   // Vars
