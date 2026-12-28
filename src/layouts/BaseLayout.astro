@@ -132,12 +132,10 @@ const shouldRenderTvIntro = Astro.url.pathname === '/';
         'https://calendly.com/jaysonknight',
       ],
       telephone: '+16283772567',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'San Jose',
-        addressRegion: 'CA',
-        addressCountry: 'US',
-      },
+      address: [
+        { '@type': 'PostalAddress', addressLocality: 'Charlotte', addressRegion: 'NC', addressCountry: 'US' },
+        { '@type': 'PostalAddress', addressLocality: 'Indianapolis', addressRegion: 'IN', addressCountry: 'US' },
+      ],
       founder: {
         '@type': 'Person',
         '@id': new URL('/#founder', site).href,
