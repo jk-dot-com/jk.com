@@ -381,3 +381,10 @@ describe('GET /api/rss', () => {
     expect(response.headers.get('Cache-Control')).toContain('max-age=300');
   });
 });
+
+describe('parseRssOrAtom entities', () => {
+  it("decodes &apos; in titles", () => {
+    const [item] = parseRssOrAtom('<rss><channel><item><title>Don&apos;t</title></item></channel></rss>', 1);
+    expect(item.title).toBe("Don't");
+  });
+});
