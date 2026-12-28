@@ -46,7 +46,7 @@ app.post('/', async (c) => {
     const analytics = c.env.ANALYTICS;
     if (analytics) {
       analytics.writeDataPoint({
-        blobs: [email, company ?? 'n/a', 'contact_form'],
+        blobs: ['contact_form'],
         doubles: [1],
         indexes: ['contact_submission'],
       });

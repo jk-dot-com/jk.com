@@ -32,6 +32,18 @@ const GHOST_RSS_FIXTURE = `<?xml version="1.0" encoding="UTF-8"?>
   </channel>
 </rss>`;
 
+describe('GET /api/rss allow list', () => {
+  it('refuses feeds from other origins without fetching them', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    const response = await GET({
+      request: new Request('https://example.com/api/rss?url=https%3A%2F%2Fevil.test%2Frss.xml'),
+    } as unknown as Parameters<typeof GET>[0]);
+    expect(response.status).toBe(400);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+});
+
 describe('isValidFeedDocument', () => {
   it('returns true for an RSS root', () => {
     expect(isValidFeedDocument('<rss version="2.0"><channel></channel></rss>')).toBe(true);
@@ -230,7 +242,7 @@ describe('GET /api/rss', () => {
     );
 
     const response = await GET({
-      request: new Request('https://example.com/api/rss?url=https%3A%2F%2Fexample.com%2Frss.xml'),
+      request: new Request('https://example.com/api/rss?url=https%3A%2F%2Fblog.jaysonknight.com%2Frss.xml'),
     } as Parameters<typeof GET>[0]);
     const payload = await response.json();
 
@@ -249,7 +261,7 @@ describe('GET /api/rss', () => {
     );
 
     const response = await GET({
-      request: new Request('https://example.com/api/rss?url=https%3A%2F%2Fexample.com%2Frss.xml'),
+      request: new Request('https://example.com/api/rss?url=https%3A%2F%2Fblog.jaysonknight.com%2Frss.xml'),
     } as Parameters<typeof GET>[0]);
     const payload = await response.json();
 
@@ -298,7 +310,7 @@ describe('GET /api/rss', () => {
 
     const response = await GET({
       request: new Request(
-        'https://example.com/api/rss?url=https%3A%2F%2Fuser%3Apass%40example.com%2Frss.xml%3Ftoken%3Dsecret'
+        'https://example.com/api/rss?url=https%3A%2F%2Fuser%3Apass%40blog.jaysonknight.com%2Frss.xml%3Ftoken%3Dsecret'
       ),
     } as Parameters<typeof GET>[0]);
     const payload = await response.json();
@@ -309,7 +321,7 @@ describe('GET /api/rss', () => {
       '[api/rss] Failed to fetch feed with non-OK status:',
       503,
       'for URL:',
-      'https://example.com/rss.xml'
+      'https://blog.jaysonknight.com/rss.xml'
     );
   });
 
@@ -317,7 +329,7 @@ describe('GET /api/rss', () => {
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new DOMException('The operation was aborted due to timeout', 'AbortError'));
 
     const response = await GET({
-      request: new Request('https://example.com/api/rss?url=https%3A%2F%2Fexample.com%2Frss.xml'),
+      request: new Request('https://example.com/api/rss?url=https%3A%2F%2Fblog.jaysonknight.com%2Frss.xml'),
     } as Parameters<typeof GET>[0]);
     const payload = await response.json();
 
@@ -334,7 +346,7 @@ describe('GET /api/rss', () => {
     );
 
     const response = await GET({
-      request: new Request('https://example.com/api/rss?url=https%3A%2F%2Fexample.com%2Fempty.xml'),
+      request: new Request('https://example.com/api/rss?url=https%3A%2F%2Fblog.jaysonknight.com%2Fempty.xml'),
     } as Parameters<typeof GET>[0]);
     const payload = await response.json();
 

@@ -7,7 +7,20 @@
  */
 
 @import "tailwindcss";
-@import "../../vendor/phosphorous/styles.css";
+/* Token files one by one: tokens/fonts.css is skipped because webfonts are self-hosted by Astro (<Font> in BaseLayout). */
+@import "../../vendor/phosphorous/tokens/colors.css";
+@import "../../vendor/phosphorous/tokens/typography.css";
+@import "../../vendor/phosphorous/tokens/spacing.css";
+@import "../../vendor/phosphorous/tokens/effects.css";
+@import "../../vendor/phosphorous/tokens/base.css";
+
+/* Phosphorous's ghost grey (#475569) is 2.7:1 on the page background; this meets WCAG AA for small labels. */
+:root {
+  --color-text-ghost: #7c8aa0;
+  /* Point the design system's font tokens at the self-hosted files Astro generates. */
+  --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
 
 /* ============================================================
    THEME — map Phosphorous tokens onto Tailwind utility classes

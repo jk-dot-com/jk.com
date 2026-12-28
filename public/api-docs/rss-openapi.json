@@ -3,7 +3,7 @@
   "info": {
     "title": "JK.com RSS feed proxy",
     "version": "1.0.0",
-    "description": "Fetch and parse a public RSS or Atom feed."
+    "description": "Fetch and parse the JK.com blog feed (blog.jaysonknight.com only)."
   },
   "servers": [{ "url": "https://jaysonknight.com" }],
   "paths": {
@@ -16,7 +16,7 @@
         ],
         "responses": {
           "200": { "description": "Parsed feed items", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FeedResponse" } } } },
-          "400": { "description": "Missing or invalid feed URL" },
+          "400": { "description": "Missing, invalid or disallowed feed URL" },
           "500": { "description": "Unable to fetch feed" },
           "502": { "description": "Upstream feed failure" }
         }

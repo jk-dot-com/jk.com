@@ -267,7 +267,6 @@
           role="button"
           tabindex={activeTab === 'technical' ? 0 : -1}
           aria-expanded={isExpanded}
-          aria-label={service.title}
           onclick={() => toggleService('technical', i)}
           onkeydown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -331,7 +330,6 @@
           role="button"
           tabindex={activeTab === 'creative' ? 0 : -1}
           aria-expanded={isExpanded}
-          aria-label={service.title}
           onclick={() => toggleService('creative', i)}
           onkeydown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -422,7 +420,6 @@
         href="https://calendly.com/jaysonknight"
         onclick={openCalendlyPopup}
         class="btn btn-red iridescent"
-        aria-label="Book a consultation via Calendly"
       >
         Book a Consultation
       </a>

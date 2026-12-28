@@ -32,6 +32,12 @@ export default defineConfig({
 
   // Vite 8 (bundled with Astro 7) — Rolldown Rust bundler enabled by default
   vite: {
+    // Footer "BUILD:" date; without this a production build shows LOCAL.
+    define: {
+      'import.meta.env.PUBLIC_BUILD_DATE': JSON.stringify(
+        process.env.PUBLIC_BUILD_DATE || new Date().toISOString().slice(0, 10)
+      ),
+    },
     plugins: [tailwindcss()],
     resolve: {
       alias: {
@@ -45,14 +51,16 @@ export default defineConfig({
     {
       provider: fontProviders.google(),
       name: 'Space Grotesk',
-      cssVariable: '--font-heading',
+      fallbacks: ['system-ui', 'sans-serif'],
+      cssVariable: '--font-space-grotesk',
       weights: [300, 400, 500, 600, 700],
       styles: ['normal'],
     },
     {
       provider: fontProviders.google(),
       name: 'JetBrains Mono',
-      cssVariable: '--font-mono',
+      fallbacks: ['monospace'],
+      cssVariable: '--font-jetbrains-mono',
       weights: [400, 500],
       styles: ['normal'],
       subsets: ['latin'],

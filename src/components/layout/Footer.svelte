@@ -11,11 +11,11 @@
     : 'LOCAL';
 
   const links = [
-    { href: '#about', label: 'About' },
-    { href: '#services', label: 'Services' },
-    { href: '#portfolio', label: 'Portfolio' },
+    { href: '/#about', label: 'About' },
+    { href: '/#services', label: 'Services' },
+    { href: '/#portfolio', label: 'Portfolio' },
     { href: '/blog', label: 'Blog' },
-    { href: '#contact', label: 'Contact' },
+    { href: '/#contact', label: 'Contact' },
     { href: '/privacy', label: 'Privacy' },
   ];
 
@@ -171,7 +171,6 @@
 
   .sys-text {
     color: var(--color-text-dim);
-    opacity: 0.6;
   }
 
   .sys-sep {

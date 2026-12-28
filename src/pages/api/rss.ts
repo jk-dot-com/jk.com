@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
+const BLOG_ORIGIN = 'https://blog.jaysonknight.com';
+
 type FeedItem = {
   title: string;
   link: string;
@@ -174,6 +176,14 @@ export const GET: APIRoute = async ({ request }) => {
     });
   }
   const sanitizedFeedUrl = sanitizeUrlForLog(parsedFeedUrl);
+
+  // Only this site's blog (or the configured feed): anything else would make this an open fetch proxy.
+  if (parsedFeedUrl.origin !== BLOG_ORIGIN && feedUrl !== import.meta.env.RSS_FEED_URL) {
+    return new Response(JSON.stringify({ error: 'Feed URL not allowed.' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
 
   // Fetch the RSS/Atom feed directly.
   try {
