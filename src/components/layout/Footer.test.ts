@@ -44,6 +44,7 @@ describe('Footer component', () => {
 
   it('includes social links to GitHub, LinkedIn, and Calendly', () => {
     expect(footerSource).toContain('https://github.com/jaypatrick');
+    expect(footerSource).toContain('https://github.com/bloqrai');
     expect(footerSource).toContain('https://www.linkedin.com/in/jaysonknight');
     expect(footerSource).toContain('https://calendly.com/jaysonknight');
   });
