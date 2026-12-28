@@ -1,11 +1,11 @@
 ---
+import { OG_PAGES } from '../../lib/og-defaults';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RssFeed from '../../components/sections/RssFeed.svelte';
 ---
 
 <BaseLayout
-  title="Blog | JK.com — Jayson Knight"
-  description="Thoughts on Azure, Cloudflare, .NET, compiler theory, and the craft of building software."
+  {...OG_PAGES.get('/blog')}
 >
   <section class="section-pad" style="background: var(--color-bg);">
     <div class="section-container">

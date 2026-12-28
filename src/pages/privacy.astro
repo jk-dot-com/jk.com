@@ -1,8 +1,9 @@
 ---
+import { OG_PAGES } from '../lib/og-defaults';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Privacy Policy | JK.com" noIndex={true}>
+<BaseLayout {...OG_PAGES.get('/privacy')} noIndex={true}>
   <div class="section-container section-pad">
     <div class="prose mx-auto" aria-label="Privacy policy">
       <h1>Privacy Policy</h1>

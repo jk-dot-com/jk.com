@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DEFAULT_OG_DESCRIPTION, DEFAULT_OG_TITLE } from '../../../lib/og-defaults';
+import { DEFAULT_OG_DESCRIPTION, DEFAULT_OG_TITLE, OG_PAGES } from '../../../lib/og-defaults';
 
 const { generateOgImage, generateFallbackOgPng, assetsFetch, workersEnv } = vi.hoisted(() => ({
   generateOgImage: vi.fn(),
@@ -58,20 +58,19 @@ describe('GET /api/og/[...path]', () => {
     );
   });
 
-  it('trims custom query params and builds prefixed paths', async () => {
+  it.each([
+    ['blog', '/blog'],
+    ['privacy/', '/privacy'],
+    ['you-have-won', '/'],
+    ['constructor', '/'],
+  ])('draws %s from the page list, ignoring query text', async (path, expected) => {
     await GET({
-      params: { path: 'blog/new-post' },
-      request: new Request('https://example.com/api/og?title=%20Custom%20&description=%20Desc%20'),
+      params: { path },
+      request: new Request('https://example.com/api/og?title=Spoofed&description=Spoofed'),
     } as unknown as Parameters<typeof GET>[0]);
 
     expect(generateOgImage).toHaveBeenCalledWith(
-      expect.objectContaining({
-        title: 'Custom',
-        description: 'Desc',
-        path: '/blog/new-post',
-        assetOrigin: 'https://example.com',
-        fetchAsset: expect.any(Function),
-      })
+      expect.objectContaining({ ...OG_PAGES.get(expected), path: expected })
     );
   });
 

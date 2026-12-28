@@ -41,9 +41,7 @@ export const buildSeoMetadata = ({
         const routePath = canonicalUrl.pathname.split('/').filter(Boolean).join('/');
         const dynamicOgPath = routePath ? `/api/og/${routePath}` : '/api/og';
         const dynamicOgUrl = new URL(dynamicOgPath, site);
-        dynamicOgUrl.searchParams.set('title', resolvedTitle);
-        dynamicOgUrl.searchParams.set('description', resolvedDescription);
-        dynamicOgUrl.searchParams.set('v', '3');
+        dynamicOgUrl.searchParams.set('v', '4');
         return dynamicOgUrl.href;
       })();
 
