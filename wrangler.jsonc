@@ -2,7 +2,7 @@
 // Run `wrangler types` after editing to regenerate TypeScript bindings
 {
 	"name": "jk-dot-com",
-	"compatibility_date": "2026-04-01",
+	"compatibility_date": "2026-12-22",
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
@@ -35,10 +35,14 @@
 			"dataset": "jk_analytics",
 		},
 	],
+	"placement": { "mode": "smart" },
+	// Streams invocations to the Tail Worker in jk-com-blog (tail/)
+	"tail_consumers": [{ "service": "jk-com-blog-tail" }],
 	// Workers Observability — Cloudflare-native logging and tracing
 	"observability": {
 		"enabled": true,
 		"head_sampling_rate": 1,
+		"redact_query_string": false,
 		"logs": {
 			"enabled": true,
 			"head_sampling_rate": 1,
@@ -49,6 +53,9 @@
 			"enabled": true,
 			"persist": true,
 			"head_sampling_rate": 1
+		},
+		"issues": {
+			"enabled": true
 		}
 	},
 	// Environment variables — set secrets via `wrangler secret put`
