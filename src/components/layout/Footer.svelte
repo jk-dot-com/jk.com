@@ -21,6 +21,7 @@
 
   const social = [
     { href: 'https://github.com/jaypatrick', label: 'GitHub', icon: '⌥' },
+    { href: 'https://github.com/bloqrai', label: 'GitHub (Bloqr)', icon: '⌥' },
     { href: 'https://www.linkedin.com/in/jaysonknight', label: 'LinkedIn', icon: '𝕃' },
     { href: 'https://calendly.com/jaysonknight', label: 'Book Me', icon: 'CAL' },
   ];

@@ -279,6 +279,13 @@
             style="padding: 0.5rem 1.25rem; font-size: 0.8rem;"
           >GitHub</a>
           <a
+            href="https://github.com/bloqrai"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+            style="padding: 0.5rem 1.25rem; font-size: 0.8rem;"
+          >GitHub (Bloqr)</a>
+          <a
             href="https://www.linkedin.com/in/jaysonknight"
             target="_blank"
             rel="noopener noreferrer"
