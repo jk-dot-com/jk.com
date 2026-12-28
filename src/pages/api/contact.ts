@@ -5,7 +5,8 @@ import { Hono } from 'hono';
 import type { APIRoute } from 'astro';
 import { contactSchema } from '../../lib/schemas';
 
-const app = new Hono<{ Bindings: CloudflareBindings }>();
+// Hono sees the full URL path, so it must be mounted where Astro serves this file.
+const app = new Hono<{ Bindings: CloudflareBindings }>({ strict: false }).basePath('/api/contact');
 
 app.post('/', async (c) => {
   // Rate limiting hint: add Cloudflare Rate Limiting rule in dashboard
